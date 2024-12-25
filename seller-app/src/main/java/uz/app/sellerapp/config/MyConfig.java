@@ -13,12 +13,14 @@ public class MyConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         return http
+                .csrf(c-> c.disable())
+                .cors(c -> c.disable())
                 .authorizeHttpRequests(authent->{
                     authent
                             .requestMatchers("/seller/**","/seller/swagger/**","/seller/swagger-ui/**","/v3/**")
                             .permitAll()
-                            .requestMatchers(HttpMethod.POST ,"/seller/**")
-                            .hasRole("SELLER")
+//                            .requestMatchers(HttpMethod.POST ,"/seller/**")
+//                            .hasRole("SELLER")
                             .anyRequest()
                             .authenticated();
                 })
@@ -33,11 +35,11 @@ public class MyConfig {
 //                .csrf().disable();
 //        return http.build();
     }
-    @Bean
-    UserDetailsService userDetailsService(UserRepository userRepository){
-        UserDetailsService service =(username)->{
-            return userRepository.findByUsername(username).orElseThrow();
-        };
-        return service;
-    }
+//    @Bean
+//    UserDetailsService userDetailsService(UserRepository userRepository){
+//        UserDetailsService service =(username)->{
+//            return userRepository.findByUsername(username).orElseThrow();
+//        };
+//        return service;
+//    }
 }

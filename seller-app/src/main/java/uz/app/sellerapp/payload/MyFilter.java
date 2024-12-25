@@ -29,13 +29,13 @@ public class MyFilter implements Filter {
 
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
         HttpServletRequest request = (HttpServletRequest) servletRequest;
-        System.out.println(request.getServletPath());
+//        System.out.println(request.getServletPath());
         String authorization = request.getHeader("Authorization");
         if (authorization == null) {
             filterChain.doFilter(request, servletResponse);
             return;
         }
-        System.out.println(authorization);
+
         if (authorization.startsWith("Bearer ")) {
             authorization = authorization.substring(7);
             String username = jwtProvider.getUsernameFromToken(authorization);

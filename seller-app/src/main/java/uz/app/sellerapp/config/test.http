@@ -6,9 +6,20 @@ Content-Type: application/json
   "password": "root123"
 }
 ###
-GET localhost:8080/seller/product
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzQ5NTk1NjQsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MDQ1NTY0fQ.C3qekNCuABxSkXW7cTZiXGX4yLtiwtSJLTN-fZPeHD0
+GET localhost:8082/seller/product
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMjEzNzIsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjA3MzcyfQ.2UDID8NYkv6wz8rKL7L7RFtqzbiWOM6WdzWsg9kvmLE
 
 ###
-POST localhost:8080/seller/product
-Authorization: Bearer <access_token>
+GET localhost:8082/seller/product/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMzAyMDAsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjE2MjAwfQ.RrvfzXuIYjSRPx9LP7GD0sko8Qar6RKuLDx2780H5nI
+
+###
+POST localhost:8082/seller/product
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMzAyMDAsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjE2MjAwfQ.RrvfzXuIYjSRPx9LP7GD0sko8Qar6RKuLDx2780H5nI
+Content-Type: application/json
+
+{
+  "name": "check",
+  "description": "this is check product",
+  "price": 200
+}
