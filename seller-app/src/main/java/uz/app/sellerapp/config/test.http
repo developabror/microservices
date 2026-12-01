@@ -1,21 +1,31 @@
+# Requests for the IntelliJ HTTP Client.
+# Put the "username" and "password" of your test user in http-client.private.env.json
+# (ignored by git) and select that environment before running, for example:
+#   { "dev": { "username": "...", "password": "..." } }
+# The sign-in request stores the returned JWT in {{token}} for the requests below.
+
+### Sign in through the gateway
 POST localhost:8080/auth/signIn
 Content-Type: application/json
 
 {
-  "username": "abror",
-  "password": "root123"
+  "username": "{{username}}",
+  "password": "{{password}}"
 }
-###
+
+> {% client.global.set("token", response.body.payload); %}
+
+### List products
 GET localhost:8082/seller/product
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMjEzNzIsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjA3MzcyfQ.2UDID8NYkv6wz8rKL7L7RFtqzbiWOM6WdzWsg9kvmLE
+Authorization: Bearer {{token}}
 
-###
+### Get one product
 GET localhost:8082/seller/product/4
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMzAyMDAsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjE2MjAwfQ.RrvfzXuIYjSRPx9LP7GD0sko8Qar6RKuLDx2780H5nI
+Authorization: Bearer {{token}}
 
-###
+### Create a product
 POST localhost:8082/seller/product
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3MzUxMzAyMDAsInN1YiI6ImFicm9yIiwiZXhwIjoxNzM1MjE2MjAwfQ.RrvfzXuIYjSRPx9LP7GD0sko8Qar6RKuLDx2780H5nI
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
