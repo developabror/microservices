@@ -67,20 +67,29 @@ You need JDK 17 or newer, a PostgreSQL database and a Redis server (default `loc
 
 ### 1. Configuration
 
-`auth-app` and `seller-app` read their settings from `src/main/resources/application.yaml`. Point them at your own database and use your own JWT secret, either by editing the file or with environment variables:
+No credentials are stored in the repository. `auth-app` and `seller-app` read their database settings and JWT secret from environment variables:
 
-| Setting | Environment variable |
-|---|---|
-| `spring.datasource.url` | `SPRING_DATASOURCE_URL` |
-| `spring.datasource.username` | `SPRING_DATASOURCE_USERNAME` |
-| `spring.datasource.password` | `SPRING_DATASOURCE_PASSWORD` |
-| `jwt.signatureAlgorithm` | `JWT_SIGNATUREALGORITHM` |
+| Variable | Required | Description |
+|---|---|---|
+| `DB_URL` | no | JDBC URL. Default: `jdbc:postgresql://localhost:5432/market_db` |
+| `DB_USERNAME` | no | Database user. Default: `postgres` |
+| `DB_PASSWORD` | yes | Database password |
+| `JWT_SECRET` | yes | Key that signs and verifies the tokens. Base64-encoded, at least 256 bits. |
 
-Both services must use the same database and the same JWT secret, because `seller-app` verifies the tokens that `auth-app` issues and looks up the user that `auth-app` created. The secret must be Base64-encoded and at least 256 bits long. Tables are created automatically on startup (`ddl-auto: update`).
+Both services must use the same database and the same `JWT_SECRET`, because `seller-app` verifies the tokens that `auth-app` issues and looks up the user that `auth-app` created. Tables are created automatically on startup (`ddl-auto: update`).
+
+`demo` reads the same `DB_*` variables; its default database is `test`. All variables are listed in [`.env.example`](.env.example).
 
 ### 2. Start the services
 
-Start them in this order, each in its own terminal from the repository root:
+Generate a JWT secret once with `openssl rand -base64 32`. Then set the variables in every terminal that starts `auth-app` or `seller-app`, using the same secret in both:
+
+```bash
+export DB_PASSWORD='<your database password>'
+export JWT_SECRET='<the generated secret>'
+```
+
+Start the services in this order, each in its own terminal from the repository root:
 
 ```bash
 cd service-registery && ./mvnw spring-boot:run
@@ -89,7 +98,7 @@ cd seller-app        && ./mvnw spring-boot:run
 cd gateway-app       && ./mvnw spring-boot:run
 ```
 
-On Windows use `mvnw.cmd` instead of `./mvnw`. The Eureka dashboard at `http://localhost:8761` shows which services have registered.
+On Windows use `mvnw.cmd` instead of `./mvnw` and `set` instead of `export`. The Eureka dashboard at `http://localhost:8761` shows which services have registered.
 
 ### 3. Try it
 

@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/test
-    password: root123
-    username: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/test}
+    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME:postgres}
   jpa:
     hibernate:
       ddl-auto: update
